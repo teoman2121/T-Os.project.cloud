@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>T-Security Ecosystem Beta</title>
+    <link rel="stylesheet" href="./styles/main.css">
+  </head>
+  <body>
+    <div class="scene-backdrop" aria-hidden="true">
+      <div class="signal-grid"></div>
+      <div class="scan-line"></div>
+      <div class="pulse-ring ring-one"></div>
+      <div class="pulse-ring ring-two"></div>
+    </div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">T-Security</p>
+          <h1 data-i18n="app.title">T-Security Ecosystem</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="language-picker">
+            <span data-i18n="language.select">Language</span>
+            <select id="languageSelect" aria-label="Language"></select>
+          </label>
+          <span id="authState" class="status-pill" data-i18n="auth.signedOut">Signed out</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <nav class="rail" aria-label="T-Security modules">
+          <button class="rail-item is-active" type="button" data-target="authPanel" data-i18n="nav.auth">T.accs</button>
+          <button class="rail-item" type="button" data-target="dashboardPanel" data-i18n="nav.cloud">Cloud</button>
+          <button class="rail-item" type="button" data-target="deviceLinkPanel" data-i18n="nav.deviceLink">Device Link</button>
+          <button class="rail-item" type="button" data-target="findDevicePanel" data-i18n="nav.findDevice">Find My Device</button>
+          <button class="rail-item" type="button" data-target="devicePanel" data-i18n="nav.device">Device</button>
+          <button class="rail-item" type="button" data-target="subscriptionPanel" data-i18n="nav.plus">Plus</button>
+          <button class="rail-item" type="button" data-target="workstationPanel" data-i18n="nav.workstation">Workstation</button>
+        </nav>
+
+        <section id="authPanel" class="panel is-active">
+          <div class="panel-heading">
+            <p class="eyebrow" data-i18n="auth.kicker">Secure account</p>
+            <h2 data-i18n="auth.title">T.accs sign in</h2>
+          </div>
+          <form id="authForm" class="auth-grid" novalidate>
+            <label>
+              <span data-i18n="auth.email">Email</span>
+              <input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label>
+              <span data-i18n="auth.password">Password</span>
+              <input id="passwordInput" type="password" autocomplete="current-password" minlength="6">
+            </label>
+            <div class="bot-card">
+              <div>
+                <span data-i18n="auth.botTitle">Bot verification</span>
+                <strong id="botQuestion">0 + 0 = ?</strong>
+              </div>
+              <label>
+                <span data-i18n="auth.botAnswer">Answer</span>
+                <input id="botAnswerInput" type="number" inputmode="numeric" autocomplete="off">
+              </label>
+              <button id="refreshBotButton" class="ghost-action" type="button" data-i18n="auth.botRefresh">Refresh</button>
+            </div>
+            <button class="primary-action" type="submit" data-i18n="auth.signIn">Sign in and verify</button>
+          </form>
+          <p id="authMessage" class="inline-message" role="status" data-i18n="auth.ready">Ready for verified access.</p>
+        </section>
+
+        <section id="dashboardPanel" class="panel">
+          <div class="panel-heading">
+            <p class="eyebrow" data-i18n="cloud.kicker">T-Security Cloud</p>
+            <h2 data-i18n="cloud.title">Cloud dashboard</h2>
+          </div>
+          <div id="cloudGrid" class="cloud-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="deviceLinkPanel" class="panel">
+          <div class="panel-heading">
+            <p class="eyebrow" data-i18n="link.kicker">Device-to-device</p>
+            <h2 data-i18n="link.title">Live camera link</h2>
+          </div>
+          <div class="link-layout">
+            <div class="camera-shell">
+              <video id="localCameraPreview" class="camera-preview" autoplay muted playsinline></video>
+              <div id="cameraPlaceholder" class="camera-placeholder">
+                <strong data-i18n="link.cameraStandby">Camera standby</strong>
+                <span data-i18n="link.consent">Camera opens only after visible user permission.</span>
+              </div>
+              <div class="camera-hud">
+                <span id="cameraStatus" data-i18n="link.offline">Offline</span>
+                <strong id="pairingCode">------</strong>
+              </div>
+            </div>
+            <div class="link-console">
+              <div class="telemetry-card">
+                <span data-i18n="link.mode">Consent mode</span>
+                <strong data-i18n="link.visibleOnly">Visible camera monitoring only</strong>
+              </div>
+              <div class="device-actions">
+                <button id="generatePairButton" class="secondary-action" type="button" data-i18n="link.generate">Generate pairing code</button>
+                <button id="startCameraButton" class="secondary-action" type="button" data-i18n="link.startCamera">Start camera</button>
+                <button id="stopCameraButton" class="secondary-action" type="button" data-i18n="link.stopCamera">Stop camera</button>
+              </div>
+              <div class="signal-grid-ui">
+                <label>
+                  <span data-i18n="link.localSignal">Local invite</span>
+                  <textarea id="localSignalOutput" readonly></textarea>
+                </label>
+                <label>
+                  <span data-i18n="link.remoteSignal">Remote answer / invite</span>
+                  <textarea id="remoteSignalInput"></textarea>
+                </label>
+              </div>
+              <div class="device-actions">
+                <button id="createInviteButton" class="primary-action" type="button" data-i18n="link.createInvite">Create secure invite</button>
+                <button id="connectRemoteButton" class="secondary-action" type="button" data-i18n="link.connect">Connect remote device</button>
+              </div>
+              <p id="deviceLinkMessage" class="inline-message" role="status" data-i18n="link.ready">Device link is ready in beta-safe mode.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="findDevicePanel" class="panel">
+          <div class="panel-heading">
+            <p class="eyebrow" data-i18n="find.kicker">Find My Device</p>
+            <h2 data-i18n="find.title">Live device locator</h2>
+          </div>
+          <div class="find-layout">
+            <div class="radar-stage" aria-hidden="true">
+              <div class="radar-sweep"></div>
+              <div class="device-dot"></div>
+              <span class="radar-label">T</span>
+            </div>
+            <div class="find-console">
+              <div id="findStatus" class="telemetry-card">
+                <span data-i18n="find.status">Last known status</span>
+                <strong data-i18n="find.secure">Device protected</strong>
+              </div>
+              <div id="findLocation" class="telemetry-card">
+                <span data-i18n="find.location">Location</span>
+                <strong data-i18n="find.unknown">Waiting for location permission</strong>
+              </div>
+              <div class="device-actions">
+                <button id="locateDeviceButton" class="secondary-action" type="button" data-i18n="find.locate">Locate device</button>
+                <button id="ringFindDeviceButton" class="secondary-action" type="button" data-i18n="find.ring">Ring device</button>
+              </div>
+              <p id="findMessage" class="inline-message" role="status" data-i18n="find.ready">Find My Device is ready in beta-safe mode.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="devicePanel" class="panel">
+          <div class="panel-heading">
+            <p class="eyebrow" data-i18n="device.kicker">Beta controls</p>
+            <h2 data-i18n="device.title">Device control</h2>
+          </div>
+          <div class="device-actions">
+            <button id="lockDeviceButton" class="secondary-action" type="button" data-i18n="device.lock">Lock device</button>
+            <button id="playSoundButton" class="secondary-action" type="button" data-i18n="device.sound">Play alert sound</button>
+          </div>
+          <p id="deviceMessage" class="inline-message" role="status" data-i18n="device.ready">Device controls are in beta-safe mode.</p>
+        </section>
+
+        <section id="subscriptionPanel" class="panel">
+          <div class="panel-heading">
+            <p class="eyebrow" data-i18n="plus.kicker">Storage plans</p>
+            <h2 data-i18n="plus.title">Subscription and Plus</h2>
+          </div>
+          <div id="storageSummary" class="storage-summary"></div>
+          <div id="planGrid" class="plan-grid"></div>
+        </section>
+
+        <section id="workstationPanel" class="panel">
+          <div class="panel-heading">
+            <p class="eyebrow" data-i18n="workstation.kicker">Manual VIP approval</p>
+            <h2 data-i18n="workstation.title">Workstation approval</h2>
+          </div>
+          <form id="workstationForm" class="auth-grid" novalidate>
+            <label>
+              <span data-i18n="workstation.id">Workstation ID</span>
+              <input id="workstationIdInput" type="text" autocomplete="off" placeholder="TS-WKS-0001">
+            </label>
+            <label>
+              <span data-i18n="workstation.note">Approval note</span>
+              <input id="workstationNoteInput" type="text" autocomplete="off">
+            </label>
+            <button class="primary-action" type="submit" data-i18n="workstation.request">Request VIP approval</button>
+          </form>
+          <p id="workstationMessage" class="inline-message" role="status" data-i18n="workstation.ready">Waiting for a workstation request.</p>
+        </section>
+      </main>
+
+      <footer class="beta-footer">
+        <span data-i18n="beta.notice">Beta build. Some controls may degrade gracefully.</span>
+        <strong>Beta V.0.1</strong>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

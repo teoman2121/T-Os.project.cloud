@@ -1,0 +1,10 @@
+{
+  "name": "t-security-ecosystem-beta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/static_server.cjs",
+    "check": "node --check src/app.js && node --check src/i18n/localization_manager.js && node --check src/core/error_guard.js && node --check src/modules/auth/bot_verifier.js && node --check src/modules/auth/taccs_auth.js && node --check src/modules/dashboard/cloud_dashboard.js && node --check src/modules/device/device_control.js && node --check src/modules/device_link/device_link_manager.js && node --check src/modules/find_device/find_my_device.js && node --check src/modules/subscription/subscription_manager.js && node --check src/modules/workstation/workstation_approval.js && node --check tools/static_server.cjs"
+  }
+}
