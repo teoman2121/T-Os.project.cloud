@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">T-Security</string>
+    <string name="beta_version">Beta V.0.1</string>
+    <string name="language_catalog_note">UI strings are loaded from Firebase languages.json with local fallback.</string>
+</resources>

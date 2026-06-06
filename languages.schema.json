@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T-Security Firebase Languages Catalog",
+  "type": "object",
+  "required": ["version", "defaultLanguage", "languages"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Catalog version. Increment when changing keys."
+    },
+    "defaultLanguage": {
+      "type": "string",
+      "description": "Fallback language code, usually en or tr."
+    },
+    "baseStrings": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Default strings inherited by every language."
+    },
+    "languages": {
+      "type": "object",
+      "minProperties": 35,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "nativeName", "direction", "strings"],
+        "properties": {
+          "name": { "type": "string" },
+          "nativeName": { "type": "string" },
+          "direction": {
+            "type": "string",
+            "enum": ["ltr", "rtl"]
+          },
+          "strings": {
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "description": "Translated UI keys. Missing keys inherit baseStrings."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}

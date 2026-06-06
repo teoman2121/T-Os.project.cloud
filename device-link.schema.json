@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T-Security Device Link Signaling",
+  "type": "object",
+  "required": ["pairingCode", "ownerUid", "status", "consent", "createdAt", "expiresAt"],
+  "properties": {
+    "pairingCode": {
+      "type": "string",
+      "pattern": "^[0-9]{6}$"
+    },
+    "ownerUid": {
+      "type": "string"
+    },
+    "viewerUid": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "offer_ready", "answer_ready", "connected", "stopped", "expired"]
+    },
+    "consent": {
+      "type": "string",
+      "const": "visible-user-approved"
+    },
+    "offer": {
+      "type": "object"
+    },
+    "answer": {
+      "type": "object"
+    },
+    "iceCandidates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "cameraEnabled": {
+      "type": "boolean"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
